@@ -1,30 +1,30 @@
 {
-    "last_updated": "2026-12-23 17:23",
+    "last_updated": "2026-12-24 05:16",
     "prices": [
         {
             "source": "파아그리오",
             "price": "400원",
-            "status": "+10.5%"
+            "status": "+0.0%"
         },
         {
             "source": "안타라스",
-            "price": "524원",
-            "status": "+2.7%"
+            "price": "533원",
+            "status": "+1.7%"
         },
         {
             "source": "글루디오",
-            "price": "430원",
-            "status": "+4.9%"
+            "price": "462원",
+            "status": "+7.4%"
         },
         {
             "source": "군터",
-            "price": "438원",
-            "status": "-0.5%"
+            "price": "449원",
+            "status": "-0.2%"
         },
         {
             "source": "데포로쥬",
-            "price": "470원",
-            "status": "-2.7%"
+            "price": "510원",
+            "status": "+8.5%"
         }
     ]
 }

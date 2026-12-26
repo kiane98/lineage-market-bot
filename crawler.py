@@ -131,6 +131,21 @@ def get_lineage_prices():
 
     return prices_data
 
+def append_history(current_time, prices):
+    try:
+        with open('history.json', encoding='utf-8') as f:
+            h = json.load(f)
+        now = {p['source']: int(re.sub(r'[^\d]', '', p['price'])) for p in prices}
+        row = [current_time] + [now[s] for s in h['servers']]
+        h['rows'] = [r for r in h['rows'] if r[0] != current_time] + [row]
+        body = ',\n'.join(json.dumps(r, ensure_ascii=False) for r in h['rows'])
+        text = '{"unit":10000,"servers":' + json.dumps(h['servers'], ensure_ascii=False) + ',"rows":[\n' + body + '\n]}\n'
+        with open('history.json', 'w', encoding='utf-8') as f:
+            f.write(text)
+    except Exception as e:
+        print(f"[기록 누적 실패] {e}")
+        send_telegram_alert(f"🚨 <b>[리니지 시세 기록 누적 실패]</b>\n\n• 에러 내용: <code>{str(e)}</code>")
+
 def update_json():
     try:
         new_prices = get_lineage_prices()
@@ -157,6 +172,7 @@ def update_json():
         with open('market_stats.json', 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=4)
         print(f"✅ 리니지 마켓 시세 업데이트 완료: {current_time}")
+        append_history(current_time, new_prices)
 
         # 정상 완료 텔레그램 리포트 발송
         price_lines = "\n".join([f"• <b>{p['source']}</b>: {p['price']} ({p['status']})" for p in new_prices])
